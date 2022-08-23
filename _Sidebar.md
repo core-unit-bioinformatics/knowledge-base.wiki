@@ -3,4 +3,4 @@
 # Helpful hints
 
 # CUBI rules
- - [[Date-and-time.md|Date/time and timestamps]]
+ - [Date/time and timestamps](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Date-and-time)
