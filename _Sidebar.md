@@ -3,4 +3,4 @@
 # Helpful hints
 
 # CUBI rules
- - [Date/time and timestamps](date-and-time.md)
+ - [Date/time and timestamps](Date-and-time.md)
