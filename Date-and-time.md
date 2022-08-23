@@ -72,7 +72,7 @@ for d in input_dates:
     try:
         date_obj = datetime.date.fromisoformat(d)
     except ValueError:
-        # string is not a valid [iso-formatted] data
+        # string is not a valid [iso-formatted] date
         # using "-" as separator; this raises
         # for the second entry
         raise
