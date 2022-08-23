@@ -28,7 +28,7 @@ not be necessary because of the system timestamps of the file (`atime`, `mtime` 
 
 Other information such as day of the year, calendar week or timezone information should only be used if absolutely necessary
 
-## Timestamps in Python
+## Example code in Python
 
 ```python
 import sys
@@ -46,7 +46,7 @@ print(type(today_str))
 print(today_str)
 # 2022-08-23
 
-# full timestamp
+# full date and time
 datetime_now = datetime.datetime.now()
 # format as string
 timestamp = datetime_now.strftime("%Y-%m-%dT%H:%M:%S")
