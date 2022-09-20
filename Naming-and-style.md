@@ -37,8 +37,7 @@ The CUBI maintains three types of code repositories (TODO: see dev guidelines fo
       - common workflow language: `cwl`
       - workflow definition language: `wdl`
       - **reminder**: the `system` part must be put in the `pyproject.toml` file
-        under the section `[cubi.workflow.template]` with the key `system = "system"`
-        (spelled out, i.e., `smk` turns into `snakemake` etc.).
+        under the section `[cubi.workflow.template]` with the key `system = "system"`.
   2. `[short-desc-name]`: a short descriptive name using only the characters `a-z` and `-` (minus).
       Numbers `0-9` may be used if necessary and reasonable.
       - **reminder**: the `short-desc-name` part of the name must be put in the `pyproject.toml`
@@ -48,15 +47,19 @@ The CUBI maintains three types of code repositories (TODO: see dev guidelines fo
 
 **Naming project repositories**: `project-[type]-[short-desc-name]`
   1. `[type]`: the type of the project (production, development etc.)
-      - TODO: categories to be defined
+      - development: `dev`; the project was started to build a new workflow for the CUBI catalogue.
+        The respective project repository may thus document the development while it is still
+        in progress, or organize (preprocess) test data.
+      - production (run): `run`; the project was started to process data with an existing workflow,
+        and thus contains sample information (e.g., phenotypical annotation), or some specific
+        routines for (meta-)data preprocessing.
+      - benchmark: `bmk`; the project was started to evaluate performance aspects of an existing
+        pipeline, e.g., as part of round robin tests in a consortium.
       - **reminder**: the `type` part must be put in the `pyproject.toml` file
-        under the section `[cubi.project]` with the key `type = "type"`
-        (spelled out, i.e., `abbr` turns into `abbreviation` etc.).
+        under the section `[cubi.project]` with the key `type = "type"`.
   2. `[short-desc-name]`: a short descriptive name using only the characters `a-z0-9` and `-` (minus).
-      - TODO: add year/month at the beginning such as `202209`? Seems like a waste of space/chars.
-      - TODO: use grant names as additional types for the respective projects?
       - Obviously, the short name of the project should not duplicate the short name of the
-      executed pipeline, but be a reference to the project context.
+      executed pipeline(s), but be a reference to the project context.
       - **reminder**: the `short-desc-name` part of the name must be put in the `pyproject.toml`
         file under section `[cubi.project]` with the key `name = "short-desc-name"`.
   3. example: `project-TYPE-xyz-cohort`
