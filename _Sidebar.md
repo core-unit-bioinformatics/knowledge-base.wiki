@@ -1,6 +1,7 @@
 # Home
 
 # Helpful hints
+  - [Hints for matplotlib](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Matplotlib)
 
 # Tech talk
 
