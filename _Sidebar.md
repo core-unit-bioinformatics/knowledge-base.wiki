@@ -10,3 +10,4 @@
  - [Git development process](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Dev-process)
  - [Git multiple push targets](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Git-push-targets)
  - [Date/time and timestamps](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Date-and-time)
+ - [External workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/external-pipelines)
