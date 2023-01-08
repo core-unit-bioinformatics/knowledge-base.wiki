@@ -67,6 +67,18 @@ Please don't:
   - delete the branch
   - merge `dev` into another branch except for "rebase and merge" into `main`
 
+### The prototype branch
+
+Please do:
+  - use only in the very beginning of the dev process "when nothing works"
+  - name this branch `prototype`
+  - delete this branch as soon as main development has been moved to `dev`
+
+Please don't:
+  - keep using this branch forever
+  - keep using this branch if several people contribute to the development
+  - don't start feature or issue branches from here
+
 ### feature and issue branches
 
 Please do:
