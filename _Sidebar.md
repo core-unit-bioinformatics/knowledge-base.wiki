@@ -7,6 +7,7 @@
 
 # CUBI rules
  - [Naming/style conventions](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Naming-and-style)
+ - [Code versioning](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Semantic-versioning)
  - [Git development process](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Dev-process)
  - [Git multiple push targets](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Git-push-targets)
  - [Date/time and timestamps](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Date-and-time)
