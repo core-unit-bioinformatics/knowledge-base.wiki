@@ -5,6 +5,8 @@
 
 # Tech talk
 
+  - [minimap2](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/minimap2)
+
 # CUBI rules
  - [Naming/style conventions](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Naming-and-style)
  - [Code versioning](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Semantic-versioning)
