@@ -79,6 +79,18 @@ Please don't:
   - keep using this branch if several people contribute to the development
   - don't start feature or issue branches from here
 
+
+#### Suggested init steps
+
+- create the `main` branch and populate it with the appropriate metadata files
+  - LICENSE, CITATION info, `pyproject.toml` etc.
+  - `push` to git
+- from main, create `dev` and populate it with template files
+  - (if applicable)
+  - `push` to git
+- from `dev`, create `prototype` and start adding your code
+
+
 ### feature and issue branches
 
 Please do:
