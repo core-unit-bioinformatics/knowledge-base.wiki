@@ -26,7 +26,6 @@ Yes, in the query (= the read or contig being aligned).
 The following options control this behavior
 (at least since `minimap2 v2.23`):
 
-    ```
     "Segments on a query may overlap by up to 50%.
     The threshold is controlled by -M/--mask-level.
     [...]
@@ -47,7 +46,6 @@ The following options control this behavior
         Keep an alignment if dropping it leaves an unaligned region
         on query longer than INT [inf].
         Effective without --hard-mask-level.
-    ```
 
 Setting `-M 0 --hard-mask-level` enforces non-overlapping intervals
 on the query.
