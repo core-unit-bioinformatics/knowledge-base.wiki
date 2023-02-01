@@ -43,11 +43,11 @@ Filtering the variant calls produced by SVIM is done by removing all calls with 
     bcftools view -i 'QUAL >= 10' variants.vcf'   
     
 
-The Wiki also suggests to use use a recent study of the HGSVC as a reference (see Chaisson et al., 2019, https://www.nature.com/articles/s41467-018-08148-z):
+The Wiki also suggests to use use a recent study of the HGSVC as a reference (see Ebert et al., 2021, https://www.science.org/doi/10.1126/science.abf7117):
 
     A good approach could also be to select a cutoff that returns the expected or desired number of calls. 
-    A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, estimated the 
-    average number of deletions and insertions per individual to be 9,488 and 15,337, respectively.
+    A recent study by the Human Genome Structural Variation Consortium (HGSVC), for instance, detected on 
+    average 24,653 SVs per diploid human genome.
     
 
 For more details go to https://github.com/eldariont/svim/wiki
