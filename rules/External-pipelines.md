@@ -56,13 +56,13 @@ using it is better than writing something from scratch, you should
 adopt the following strategy to make the workflow locally available:
 
 1. Fork the workflow into the CUBI organization on github
-  - set up multiple push targets (git HHU)
+  - set up multiple push targets and create copy on gitHHU
 2. Read and understand the license agreement of the forked workflow, and never
    violate these conditions! As an example, even the liberal MIT license includes this statement:
 
        The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
-3. Add the CUBI metadata files (our license, citation and `pyproject.toml` etc.).
+3. Add the CUBI metadata files (our license, citation and `pyproject.toml` etc.). Add also the version of the upstream repo.
    If adding these files clashes with existing files - quite likely at least for the
    license - create a subfolder `cubi/` and add "our" metadata files there.
     - *Note*: obviously, these files should never be pushed upstream ...
@@ -75,3 +75,7 @@ adopt the following strategy to make the workflow locally available:
    location of the CUBI's license file).
 6. Simple fixes or feature extensions in the existing code base that you feed back
    to the original project per pull request to upstream do not need to be specifically marked (or licensed) - that's a *quid pro quo* service.
+7. Use own versioning of tags and releases and trigger a new version when upstream versions are updated. For example, when you fork an upstream repo
+   in v3.1.2 and you can directly release your own version v1.0.0 in the fork. Then, you add some features by your own and release them as e.g. v1.2.1.
+   When you add features from the upstream workflow e.g. from v3.1.2 to v3.2.0, you can integrate these changes within the forked repo and create a new
+   own release v1.3.1 (as it was a major version update in the upstream repo). If the versioning system does not follow CUBI standards, adapt it.  
