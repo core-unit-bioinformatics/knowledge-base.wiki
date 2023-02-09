@@ -2,6 +2,7 @@
 
 # Helpful hints
   - [Hints for matplotlib](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Matplotlib)
+  - [Globus](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Globus)
 
 # Tech talk
 
