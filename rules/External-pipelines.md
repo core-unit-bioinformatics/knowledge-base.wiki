@@ -2,6 +2,7 @@ author | date | tags
 --- | --- | ---
 KH | 2022-10-10 | cubi, internal, workflow, pipeline, extern, standard, criteria
 PE | 2023-01-25 | update, forks, policy
+KH | 2023-02-24 | update, git, tags
 
 
 # Usage of external Workflows
@@ -56,7 +57,10 @@ using it is better than writing something from scratch, you should
 adopt the following strategy to make the workflow locally available:
 
 1. Fork the workflow into the CUBI organization on github
-  - set up multiple push targets and create copy on gitHHU
+  - only fork the main branch (commonly called `main`, `master` or `trunk`) that contains the release versions
+    of the code base. Forking the entire upstream repository including all development and features branches,
+    tags etc. will "litter" your repository with information that are irrelevant to your users.
+  - set up multiple push targets as per CUBI policy.
 2. Read and understand the license agreement of the forked workflow, and never
    violate these conditions! As an example, even the liberal MIT license includes this statement:
 
@@ -75,7 +79,11 @@ adopt the following strategy to make the workflow locally available:
    location of the CUBI's license file).
 6. Simple fixes or feature extensions in the existing code base that you feed back
    to the original project per pull request to upstream do not need to be specifically marked (or licensed) - that's a *quid pro quo* service.
-7. Use own versioning of tags and releases and trigger a new version when upstream versions are updated. For example, when you fork an upstream repo
-   in v3.1.2 and you can directly release your own version v1.0.0 in the fork. Then, you add some features by your own and release them as e.g. v1.2.1.
-   When you add features from the upstream workflow e.g. from v3.1.2 to v3.2.0, you can integrate these changes within the forked repo and create a new
-   own release v1.3.1 (as it was a major version update in the upstream repo). If the versioning system does not follow CUBI standards, adapt it.  
+7. Follow the [CUBI git development process](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Dev-process).
+   This implies working with the usual CUBI branch structure (`main`, `dev` etc.).
+8. Working with a forked repository requires tracking two records of code version numbers: (i) the version of the upstream
+   repository (`x.y.z`), and (ii) the version of your own (adapted) code base of the repository (`a.b.c`). Both version records can be tracked in the `pyproject.toml` file. It is strongly recommended to only work with proper release versions of upstream, and to
+   avoid frequent syncs with upstream. For your own versioning, remember to follow the [CUBI versioning standards](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Semantic-versioning). When pulling a new release version from upstream
+   into your forked repository, keep in mind that breaking changes upstream should also be reflected in the version
+   number of your repository. For example, if upstream updates from `x.y.z` to `x+1.y.z`, you should as well increment the
+   major version of your repo to signal a breaking change (i.e., `a.b.c` to `a+1.b.c`).
