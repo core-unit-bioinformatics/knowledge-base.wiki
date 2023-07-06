@@ -3,6 +3,7 @@
 # Helpful hints
   - [Hints for matplotlib](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Matplotlib)
   - [Globus](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Globus)
+  - [IGV](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/IGV)
 
 # Tech talk
 
