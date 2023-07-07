@@ -3,7 +3,7 @@
 
 ## Use IGV on HILBERT (or other HPC)
 
-Problem: IGV wants to download reference genomes from Amazon S3 Server, which is not possible and is operated through a X11-based GUI interface that is not automatically available.
+Problem: IGV wants to download reference genomes from Amazon S3 Server, which is not possible and is operated through a X11-based GUI that is not automatically available.
 
 Solution: Follow the steps in the following tutorial to run IGV on HILBERT (or other HPC)
 
@@ -28,7 +28,7 @@ The following instruction uses the human T2T (hg38T2T CHM13-v2.0) genome and has
 
 This page describes how to download a genome specification (json) file and configure it for use in IGV without an internet connection. This requires downloading all dependent files, including the sequence. The following example uses H. sapiens T2T(ce11T2T CHM13-v2.0); for other genomes see the Hosted Genomes list below.
 
-NOTE: Some of the more frequently used genomes are available for download [here](https://drive.google.com/drive/folders/16EEDgjwVZ6hPA0sLzatQ_s301HRS6M-F?usp=sharing) as a package ready for offline use. If you download one of these packages, skip to [step 4](#4-use-the-local-version-of-the-genome-in-igv) below.
+NOTE: Some of the more frequently used genomes are available for download [here](https://drive.google.com/drive/folders/16EEDgjwVZ6hPA0sLzatQ_s301HRS6M-F?usp=sharing) as a package ready for offline use. If you download one of these packages, skip to [step 4](#use-the-local-version-of-the-genome-in-igv) below.
 
 ### Example
 ### 1. Download the .json genome specification file
@@ -143,12 +143,6 @@ Your local copy of the .json file should reference the downloaded files. Referen
 }
 ```
 
-### 4. Use the local version of the genome in IGV
-
-As mentioned [above](#install-igv-on-server) in the users home directory 2 folder were created.
-I store all local genomes under `<userhome>/igv/data/<genome name>`. In this folder I upload the modified .json file and the subfolder `/data` with the downloaded genome files.
-
-
 ## Run IGV with the X11-based GUI 
 
 For the IGV GUI to work the -X switch must be on when ssh'ing to the remote server.
@@ -173,10 +167,16 @@ igv
 
 This will open the GUI that allows you to load the local genomes. To do so load the updated .json genome specification file into IGV using the `Genomes > Load from File...` menu.
 
-NOTE: After adding the local genomes manually in the folder `<userhome>/igv/genomes` a file called `user-definded-genomes.txt` will be created (and updated, when new genomes will be added) with the location of the .json file(s) so that the genomes will be available through the drowpdown menu.
+### Use the local version of the genome in IGV
 
-For better performance open the file `<userhome>/.igv/java_arguments` and uncomment line 3 and maybe raise the memory to 24GB (instead of the default 8GB).
+NOTE: For some of the more frequently used genomes I already prepared the .json files and the connecting `/data` subfolder. Those can be found under `/gpfs/project/projects/medbioinf/projects/cubi/resources/IGV_genomes`. To get there, click on the `left arrow` on the top of the file explorer and then on the icon right from the `left arrow` button. That brings you to the base folder and you have to click your way to your folder of interest. Click and hold the folder of interest, drag it to the left panel and drop it in the `New bookmark` area (the window is reacting slow, so give it a moment) for future quick access.
+
+You can also store your local genomes there or under `<userhome>/igv/data/<genome name>`. Then you should upload in this destination folder the modified .json file and the subfolder `/data` with the downloaded genome files.
+
+After adding the local genomes manually, in the folder `<userhome>/igv/genomes` a file called `user-definded-genomes.txt` will be created (and/or updated, when new genomes will be added) with the location of the .json file(s) so that the genomes will be available through the drowpdown menu.
+
+For better performance open the file `<userhome>/.igv/java_arguments` and uncomment line 3 and maybe raise the memory to 24GB (instead of the default 4GB).
 
 ## Import data from server
 
-To import data from the server into IGV use `File > Load from File...`. In the file explorer that opens click on the `left arrow` on the top and then on the icon right from the `left arrow` button. That brings you to the base folder and you have to click your way to your folder of interest. Click and hold the folder of interest, drag it to the left panel and drop it in the `New bookmark` area (the window is reacting slow, so give it a moment) for future quick access. 
+To import data from the server into IGV use `File > Load from File...`. As for the import of the genomes, in the file explorer that opens click on the `left arrow` on the top and then on the icon right from the `left arrow` button. That brings you to the base folder and you have to click your way to your folder of interest. Click and hold the folder of interest, drag it to the left panel and drop it in the `New bookmark` area (the window is reacting slow, so give it a moment) for future quick access. 
