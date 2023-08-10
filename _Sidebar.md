@@ -4,6 +4,7 @@
   - [Hints for matplotlib](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Matplotlib)
   - [Globus](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Globus)
   - [IGV](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/IGV)
+  - [Nextflow plugins offline usage](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-plugins-offline)
 
 # Tech talk
 
