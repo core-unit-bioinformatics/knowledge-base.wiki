@@ -21,8 +21,8 @@ prevent this:
     `nextflow plugin install plugin@latest_version_number`
     2) Create the conda environment from step 0 on your offline system.
     3) Copy `$HOME/.nextflow/` from your local system to `$HOME/.nextflow/` on the offline system.
-    4) In the config file for your pipeline directory, the one added with `-c` flag, add the id for the downloaded plugin:  
+    4) Explicitly mention the plugin name while running the pipeline:  
+    `nextflow run [...] -plugins plugin@latest_version_number`
+    Alterantively, to the `nextflow.config` file in your pipeline directory the id for the downloaded plugin:  
     `plugins { id 'plugin@latest_version_number'}`  
     This would tell Nextflow that the plugin already exists and it doesn't need to download it again.
-    Alternatively, explicitly mention the plugin name while running the pipeline:  
-    `nextflow run [...] -plugins plugin@latest_version_number`
