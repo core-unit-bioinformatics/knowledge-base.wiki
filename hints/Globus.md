@@ -53,7 +53,7 @@ $HOME/.globusonline/lta/config-paths
     - result UUID: `51a7a935-3716-4096-8d1c-b3f5abbc7544`
     - we will refer to this as UUID-TRG in the following
 5. for convenience, export the UUID as a variable
-    - `export SOURCE=UUID-TRG`
+    - `export TARGET=UUID-TRG`
 6. prepare a file listing input/output pairs:
     - one file pair per line
     - first, specify the source path, i.e. the path
