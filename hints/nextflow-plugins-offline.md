@@ -23,6 +23,6 @@ prevent this:
     3) Copy `$HOME/.nextflow/` from your local system to `$HOME/.nextflow/` on the offline system.
     4) Explicitly mention the plugin name while running the pipeline:  
     `nextflow run [...] -plugins plugin@latest_version_number`
-    Alterantively, to the `nextflow.config` file in your pipeline directory the id for the downloaded plugin:  
+    Alternatively, add to the `nextflow.config` file in your pipeline directory the id for the downloaded plugin:  
     `plugins { id 'plugin@latest_version_number'}`  
     This would tell Nextflow that the plugin already exists and it doesn't need to download it again.

@@ -10,6 +10,8 @@
 
   - [minimap2](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/minimap2)
   - [SVIM](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/SVIM)
+  - [Setup nf-core workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/setup-nfcore-workflow)
+  - [Configure nextflow workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-config)
 
 # CUBI rules
  - [Naming/style conventions](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Naming-and-style)
