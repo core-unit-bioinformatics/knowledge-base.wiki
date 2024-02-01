@@ -82,7 +82,7 @@ Further, some workflows require workflow-specific references that need to be sep
 
 ### 2. Configuration of workflow <a id="Configurationof"></a>
 
-For generally configuring nextflow workflows for your infrastructure, see the [nextflow config tips](wiki/nextflow-config.md).
+For generally configuring nextflow workflows for your infrastructure, see the [nextflow config tips](nextflow-config).
 
 ### 2.1 Creating a parameter file <a id="Creatinga"></a>
 
