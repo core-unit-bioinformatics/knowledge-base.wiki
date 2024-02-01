@@ -91,7 +91,7 @@ For this, you can use the `nf-core launch` command.
 For example, after you downloaded the bamtofastq workflow:
 
 ```
-nf-core launch -x -a nf-core-bamtofastq-2.1.0/workflow/
+nf-core launch -x -a nf-core-bamtofastq-2.1.0/<workflow version>/
 ```
 
 The `-a` and `-x` flags ensure, all parameters will be displayed and configurable.  
@@ -164,7 +164,7 @@ You downloaded all files, specified your parameters in `nf-params.json` and adde
 Great! Now, you can run your workflow using the `nextflow run` command, e.g., for the bamtofastq workflow on HILBERT:
 
 ```
-nextflow run nf-core-bamtofastq-2.1.0/workflow \
+nextflow run nf-core-bamtofastq-2.1.0/<workflow version> \
 -profile singularity,hilbert \
 -c run.config \
 -params-file nf-params.json
