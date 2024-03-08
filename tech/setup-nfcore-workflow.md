@@ -46,7 +46,7 @@ dependencies:
 ### 1. Download the workflow / offline usage <a id="Downloadeverything"></a>
 
 It is recommended to download the workflow, also for offline usage.
-For offline usage of Nextflow, also add `export NXF_OFFLINE='TRUE'` to your `.bashrc` or scripts to avoid nextflow looking online for updates.
+For offline usage of Nextflow, also add `export NXF_OFFLINE='true'` (all lower case of 'true' is important!) to your `.bashrc` or scripts to avoid nextflow looking online for updates.
 More information at [https://nf-co.re/docs/usage/offline](https://nf-co.re/docs/usage/offline).
 
 The download can be automated using the `nf-core download` command, which is part of the nf-core tools package and prompts you through the necessary options for downloading.
