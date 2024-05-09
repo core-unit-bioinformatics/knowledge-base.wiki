@@ -91,7 +91,12 @@ Please don't:
 - from `dev`, create `prototype` and start adding your code
 
 
-### feature and issue branches
+### feature, analysis and issue branches
+
+**Important**: `feature-` branches should only exist for workflow or tool repositories.
+The analogous branch in [standard CUBI project repositories](Project-repo-org.md) is
+called `analysis-` and is more lenient in terms of the development and merge policy.
+The following dos and don'ts are binding for workflow and tool repositories.
 
 Please do:
   - start a new branch for every single unit of work

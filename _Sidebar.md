@@ -21,3 +21,4 @@
  - [Date/time and timestamps](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Date-and-time)
  - [External workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/External-pipelines)
  - [Sample sheet](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Sample-sheet)
+ - [Project repo](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Project-repo-org)
