@@ -45,7 +45,7 @@ project-related.
 
 ## Subfolders
 
-The following subfolders present defaults that are likely
+The following subfolders are binding defaults that are likely
 --- but not necessarily --- present in every project repository
 that has reached a certain maturity.
 
