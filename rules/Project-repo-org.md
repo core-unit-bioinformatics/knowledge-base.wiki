@@ -17,7 +17,7 @@ bad time or self-management (`I'll fix that later` disease).
 
 Initialize a new project repository following the CUBI default procedure:
 
-1. set the project name according to [the CUBI naming standards](Naming-and-style.md)
+1. set the project name according to [the CUBI naming standards](Naming-and-style)
 2. initialize the project repository using [the CUBI tool](https://github.com/core-unit-bioinformatics/cubi-tools) `auto_git.py`
 3. add and commit [the required metadata](https://github.com/core-unit-bioinformatics/template-metadata-files)
 using [the CUBI tool](https://github.com/core-unit-bioinformatics/cubi-tools) `update_metadata.py`
@@ -64,7 +64,7 @@ as follows:
 2. `ROOT/annotations/raw`: copy the annotation file verbatim, i.e. w/o changing anything about its content
     - only accept and commit client files that can be opened in some way in a Linux environment
     - `raw` annotation files are the only files where Windows-style line endings are allowed
-    - **add date**: prefix the file name with a [standard-formatted date](Date-and-time.md) if needed
+    - **add date**: prefix the file name with a [standard-formatted date](Date-and-time) if needed
 3. `ROOT/annotations/export`: produce an unchanged export of the `raw` file in a Linux-friendly format
     - most commonly: export an Excel table into a tab-separated plain text table, i.e. go from `table.xlsx` to `table.tsv`
     - if an Excel table contains several sheets, produce several exports that are appropriately named
@@ -75,7 +75,7 @@ as follows:
 
 ### Sample sheets
 
-The subfolder `ROOT/samples` captures all [properly formatted sample sheets](Sample-sheet.md).
+The subfolder `ROOT/samples` captures all [properly formatted sample sheets](Sample-sheet).
 If more than one sample sheet is needed, the file name should at least be suggestive of the
 respective analysis, i.e. no `samplesA.tsv`, `samples_old.tsv`, `samples_new.tsv` etc.
 
@@ -111,7 +111,7 @@ should be discussed with all developers contributing to the repository.
 
 ## Project branches
 
-Standard CUBI project repositories can deviate from the [default development process](Dev-process.md)
+Standard CUBI project repositories can deviate from the [default development process](Dev-process)
 in that there is likely no need to start with a `prototype` branch and a dedicated `dev`
 branch may also not be needed. If several developers contribute to a project repository, the
 exact process should be discussed among them.
