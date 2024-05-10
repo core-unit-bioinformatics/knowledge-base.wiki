@@ -75,7 +75,7 @@ The following rules primarily --- but not exclusively --- apply to repositories 
 exist to realize a concerted and orderly code design and implementation effort, i.e.
 workflow and (software) tool repositories. For CUBI project repositories in particular,
 please refer to the respective guideline document on
-[how to structure a CUBI project repository](Project-repo-org.md).
+[how to structure a CUBI project repository](Project-repo-org).
 
 Following current tendencies, the following naming conventions should be used in repositories:
   1. base (release) branch: `main`

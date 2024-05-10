@@ -94,7 +94,7 @@ Please don't:
 ### feature, analysis and issue branches
 
 **Important**: `feature-` branches should only exist for workflow or tool repositories.
-The analogous branch in [standard CUBI project repositories](Project-repo-org.md) is
+The analogous branch in [standard CUBI project repositories](Project-repo-org) is
 called `analysis-` and is more lenient in terms of the development and merge policy.
 The following dos and don'ts are binding for workflow and tool repositories.
 
