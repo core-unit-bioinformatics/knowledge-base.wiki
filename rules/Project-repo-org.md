@@ -79,11 +79,27 @@ The subfolder `ROOT/samples` captures all [properly formatted sample sheets](Sam
 If more than one sample sheet is needed, the file name should at least be suggestive of the
 respective analysis, i.e. no `samplesA.tsv`, `samples_old.tsv`, `samples_new.tsv` etc.
 
+What is the goal for `ROOT/samples`? The `ROOT/samples` folder in the `main` branch
+must be the authoritative source for the information of *which* samples were processed
+using *what* input data. Collecting all kinds of sample sheets in one location also
+reveals differences in sample naming, which is a prime source for unnecessary biolerplate
+code to adapt sample names on-the-fly when moving from one stage of the analysis to
+the next.
+
+**Note**: if revealed, differences in sample naming should be dealt with by writing
+a small script or notebook normalizing sample names. Do not manually edit sample
+sheets in this folder, such changes are prone to getting lost!
+
 ### Project-specific configuration files
 
 The subfolder `ROOT/config` captures all project-related configuration files in the
 respective data format. For example, if a project requires executing several different
 Snakemake workflows, all project-specific `YAML` configuration files are collected in this folder.
+
+What is the goal for `ROOT/config`? The `ROOT/config` folder in the `main` branch must be the
+authoritative source for the information of *how* data were processed. In particular,
+it must be avoided to create different flavors of run config files "hidden" in subfolders
+or in different branches, which makes tracing back analysis steps much harder.
 
 ### Extensive documentation
 
@@ -98,16 +114,37 @@ Code must be organized as follows:
 
 1. `ROOT/notebooks`: Jupyter notebooks, logically sorted into subfolders if applicable
     - `ROOT/notebooks/envs`: folder to collect Conda environment specifications for Jupyter notebooks
-2. `ROOT/scripts`: stand-alone scripts (!), e.g., to normalize an annotation file
+2. `ROOT/scripts`: stand-alone scripts (!), e.g., to normalize annotation files or metadata tables
     - `ROOT/scripts/envs`: folder to collect Conda environment specifications for scripts
-3. `ROOT/workflow`: if data processing code is developed in form of an entire
-project-specific (!) workflow, the workflow files must be organized as recommended
-in the best practices for the respective workflow engine.
-  - Example Snakemake: scripts used in the workflow are collected in `ROOT/workflow/scripts`
-  - Example Snakemake: Conda environments needed for the workflow are collected in `ROOT/workflow/envs`
+    - for example, scripts in this folder are executed to normalize an annotation table, i.e. they
+    read a table from `ROOT/annotations/export`, clean up its content and write the clean version
+    to `ROOT/annotations/norm`. Other analysis code (see next, point 3) may then take the cleaned up
+    annotation table as additional input downstream.
+3. `ROOT/codebase/<ANALYSIS-NAME>`: for project-specific analysis code that represents a coherent unit,
+create an appropriately named subfolder and organize your code as you see fit, or as recommended for the
+respective workflow ecosystem if applicable. **Examples**:
+    - the analysis code is developed in form of a Snakemake workflow. According to Snakemake best practices,
+      the following folder structure would likely be created:
+        - `ROOT/codebase/<ANALYSIS-NAME>/workflow`: default root folder of a Snakemake workflow
+        - `ROOT/codebase/<ANALYSIS-NAME>/workflow/scripts`: scripts used in the workflow
+        - `ROOT/codebase/<ANALYSIS-NAME>/workflow/envs`: Conda environment specs for the workflow
+        - `ROOT/codebase/<ANALYSIS-NAME>/workflow/rules`: Snakemake files
+        - and so on ...
+    - the analysis code is just a bunch of scripts:
+        - `ROOT/codebase/<ANALYSIS-NAME>/scripts`: the scripts
+        - `ROOT/codebase/<ANALYSIS-NAME>/envs`: if needed, special environment specs
+        - and so on ...
+    - usually, when starting project-specific code development work for data analysis,
+    this development work would happen in a new `analysis-` branch (see below, **Project branches**)
+    - all analyses in `ROOT/codebase` must briefly be documented in the `main` branch `README.md`
+    - note: for project analyses that only make use of generic workflows, **do not** create a
+    subfolder here to put the workflow configs. They belong into the `ROOT/config` subfolder and
+    sample sheets into the `ROOT/samples` subfolder. 
 
-Since code tends to develop the most dynamically, the organization of larger collections of code
-should be discussed with all developers contributing to the repository.
+What is the goal for `ROOT/codebase/<ANALYSES>`? Several developers can implement different
+stages of the analysis in parallel without creating any conflicting commits. Hence, a final
+merge of all `analysis-` branches (see next section) back into `main` should come with
+little overhead.
 
 ## Project branches
 
@@ -118,7 +155,7 @@ exact process should be discussed among them.
 
 However, as explained above, static or slowly developing information such as sample sheets, annotation
 files and project documentation must always be kept up-to-date in the `main` branch. This implies that
-code solely developed for the purpose of dealing with such quasi-static files must also exist in `main`.
+code solely developed for the purpose of dealing with such quasi-static files must exist in `main`.
 
 For larger, project-specific code developments, e.g. a non-generic workflow that performs an integrative
 analysis, a separate branch with the prefix `analysis-` should be created. This is analogous to the
@@ -132,5 +169,6 @@ main `README.md` file of the project repository.
 
 **Important note about workflows**: the above applies to non-generic, project-specific workflows.
 If project data are analyzed with a standard CUBI workflow, there is *no need* to create a separate
-`analysis-` branch. This fact must simply be recorded in the project's `pyproject.toml` and documented in the
-main project `README.md`.
+`analysis-` branch. This fact must simply be recorded in the project's `pyproject.toml`, documented in the
+main project `README.md` and, if applicable, relevant config files and sample sheets sorted into
+`ROOT/config` and `ROOT/samples`.
