@@ -52,7 +52,7 @@ More information at [https://nf-co.re/docs/usage/offline](https://nf-co.re/docs/
 The download can be automated using the `nf-core download` command, which is part of the nf-core tools package and prompts you through the necessary options for downloading.
 You can also specify them through the CL (Command Line).
 
-NOTE: Nextflow can store and pull previously downloaded singularity images from a local cache folder, which is recommended to set using the `NXF_SINGULARITY_CACHEDIR` environemnt variable (also see [here](https://www.nextflow.io/docs/latest/singularity.html#singularity-docker-hub))
+NOTE: Nextflow can store and pull previously downloaded singularity images from a local cache folder, which is recommended by , e.g., using `export NXF_SINGULARITY_CACHEDIR=~/singularity_dir` (also see [here](https://www.nextflow.io/docs/latest/singularity.html#singularity-docker-hub))
 
 Here is an example for the nf-core bamtofastq workflow:
 
