@@ -1,5 +1,6 @@
 author | date | tags
 --- | --- | ---
+PE | 2024-06-07 | update, git, commands
 PE | 2022-09-21 | cubi, internal, convention, rule, policy, standard
 
 # The CUBI code development process
@@ -38,6 +39,45 @@ Other repositories, such as this knowledge base, can be organized differently. U
 The desired state for all shared repositories (mostly workflow and project) is to have a linear git commit history in the central branches `main` and `dev`.
 Maintaining that state requires some effort to pursue a "rebase and merge" strategy. In other words, merging pull requests via "merge commits" or "squash commits" is a forbidden operation.
 
+### Caution: rebase recomputes commit hashes
+
+The `git rebase` development and merging strategy cannot be applied to the two constant branches of a CUBI git repository `main` and `dev` (`main` as the default target and `main` to `dev`
+only in case of emergency fixes that were applied to `main` directly --- if there were really compelling reasons to do so ...). The `git rebase` command always recomputes the
+commit hashes (which are dependent on the parent commit and so on), which implies that if one would rebase `dev` carelessly onto `main`, one would risk to change
+a substantial number of commit hashes that may already exist in some branch created from `dev`. However, for a clean and linear commit history, one can simply `merge` two
+branches by *fast forwarding*, which does not result in a merge commit. In other words, the new commits from `dev` are just applied on top of the last commit in `main`.
+
+This series of operations has to be realized on the command line level and does not work via the github web interface!
+
+#### Example strategies
+
+1. For the non-primary branches (`feature-`, `analysis-`, `issue-` etc. --- so everything that is not `main`, `dev` and `prototype` [if applicable]), you may rebase onto `dev` and use
+github's "rebase and merge" option to close an open pull request. Note that if you rebase w/o merging the branch into `dev`, you will have to `push --force` your local history to
+the remote, which will effectively break the history for all other developers working on that branch. Talk to them first!
+
+```bash
+$ git switch feature-xyz
+$ git rebase --keep-base --interactive dev
+# fix conflicts if necessary
+$ git push --force all
+```
+
+2. For the primary and constant branches `main`, `dev` and `prototype` [if applicable], do not merge via the `rebase` strategy for the reasons explained above. If properly implemented,
+there shouldn't be any commits in `main` (or `dev`) that do not exist in `dev` (or `prototype`) when you want to merge `dev` into `main`. Hence, you can execute:
+
+```bash
+# assuming all branches are up-to-date
+$ git switch main
+$ git merge --ff-only dev
+# this merges all new commits from dev into/onto main
+# and does not create an unnecessary merge commit
+```
+
+3. If it so happens that there are unshared commits between `main` and `dev` and fast forwarding does not work or would create duplicated code changes,
+resolve the conflicts by `cherry-picking` the commit(s). Cherry picking works on a single commit or on a series of commits and pulls commits from one
+branch into another. Use this strategy to ensure that fast-forwarding works.
+
+
 ### The main branch
 
 Please do:
@@ -59,13 +99,13 @@ Please do:
   - make development releases
   - name this branch `dev`
   - start feature or issue branches from here
-  - rebase and merge finished feature or issue branches into `dev`
+  - rebase and merge finished feature, issue or analysis branches into `dev`
 
 Please don't:
   - (force) push directly
   - rename the branch
   - delete the branch
-  - merge `dev` into another branch except for "rebase and merge" into `main`
+  - merge `dev` into another branch except for fast-forwarding (`git merge --ff-only`) into `main`
 
 ### The prototype branch
 
@@ -211,7 +251,8 @@ gitGraph
   commit id: "L"
 ```
 
-As soon as the development in `feature-1` is complete, it can be rebased and merged into `dev`, and deleted afterwards:
+As soon as the development in `feature-1` is complete, it can be merged into `dev` via `merge --ff-only` or using the "rebase and merge" option from github.
+Remember to delete the branch afterwards:
 
 ```mermaid
 gitGraph
@@ -230,7 +271,9 @@ gitGraph
   commit id: "L"
 ```
 
-For a production release, the `dev` branch is rebased and merged into `main`, but not deleted afterwards. The development cycle can now start again, with the parent of the `dev` branch being the last commit in `main`:
+For a production release, the `dev` branch is merged into `main` via `merge --ff-only`. Do not use github's "rebase and merge" and do not rebase dev onto `main`;
+there shouldn't be any conflicts if the development process was implemented in a proper manner by all developers.
+The development cycle can now start again, with the parent of the `dev` branch being the last commit in `main`:
 
 ```mermaid
 gitGraph
