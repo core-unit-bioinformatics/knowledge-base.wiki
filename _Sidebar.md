@@ -13,6 +13,7 @@
   - [Setup nf-core workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/setup-nfcore-workflow)
   - [Configure nextflow workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-config)
   - [Modify nf-core workflows retries](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/modify-nfcore-workflow-retries)
+  - [Modify nf-core process resources](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/modify-nfcore-process-resources)
 
 # CUBI rules
  - [Naming/style conventions](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Naming-and-style)

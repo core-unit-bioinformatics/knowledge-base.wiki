@@ -7,6 +7,7 @@ SW | 2024-09-03 | nextflow, workflow, nf-core, setup
 Nextflow workflows won't restart/retry after a failed process. This also happens if the process ran out of memory or went over the defined time limit, but won't restart with increased limits although process was designed to allocate {x * task.attempt}. 
 
 ## Reason for this behavior
+
 The base.config for each nf-core workflow is coded as follows:
     
 ```
