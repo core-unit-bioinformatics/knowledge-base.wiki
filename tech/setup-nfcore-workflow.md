@@ -6,17 +6,21 @@ KH | 2023-01-31 | nextflow, workflow, nf-core, installation, setup
 
 Table of contents
 
-1. [What is Nextflow and Nextflow core?](#Whatis)
-2. [Running nf-core workflows](#Runningnf)
-   0. [Install nextflow and nf-core](#installation)
-   1. [Download the workflow / offline usage](#Downloadeverything)
-   2. [Configuration of workflow](#Configurationof)
-      1. [Creating a parameter file](#Creatinga)
-      2. [Predefined configuration profiles](#Predefconfig)
-      3. [Resource Caps](#Rescaps)
-      4. [Optional: Modify resources for specific processes](#Modres)
-      5. [Optional: Extra arguments for processes](#Exttraarg)
-   3. [Running the workflow](#Runningthe)
+- [Setup nf-core workflows](#setup-nf-core-workflows)
+  - [What is Nextflow and Nextflow core? ](#what-is-nextflow-and-nextflow-core-)
+  - [Running nf-core workflows ](#running-nf-core-workflows-)
+    - [0. Install nextflow und nf-core packages in conda environment  ](#0-install-nextflow-und-nf-core-packages-in-conda-environment--)
+    - [1. Download the workflow / offline usage ](#1-download-the-workflow--offline-usage-)
+    - [2. Configuration of workflow ](#2-configuration-of-workflow-)
+    - [2.1 Creating a parameter file ](#21-creating-a-parameter-file-)
+      - [2.2 Predefined configuration profiles ](#22-predefined-configuration-profiles-)
+      - [2.3 Resource Caps ](#23-resource-caps-)
+      - [2.4 Optional: Modify resources for specific processes ](#24-optional-modify-resources-for-specific-processes-)
+      - [2.5 Optional: Extra arguments for processes ](#25-optional-extra-arguments-for-processes-)
+    - [3. Running the workflow ](#3-running-the-workflow-)
+    - [4. Debugging the workflow ](#4-debugging-the-workflow-)
+    - [Debug nextflow and architecture errors](#debug-nextflow-and-architecture-errors)
+    - [How to find files in failing process/tools](#how-to-find-files-in-failing-processtools)
 
 ## What is Nextflow and Nextflow core? <a id="Whatis"></a>
 
@@ -173,3 +177,43 @@ nextflow run nf-core-bamtofastq-2.1.0/<workflow version> \
 > NOTE: If the workflow exits unsuccessfully, e.g. due to a wrongly specified parameter, you can relaunch this command by adding the `-resume` flag.
 
 For debugging, you can also have a look at the log file `.nextflow.log` or into the `pipeline_info/` folder within your results directory.
+
+### 4. Debugging the workflow <a id="Debugging"></a>
+
+If you experience errors or other problems with your workflow you should run the workflow in a debugging mode to find the problems or get additional information regarding the cause of the problem(s).
+
+### Debug nextflow and architecture errors
+
+Some errors of the pipeline are not related with the pipeline but with the architecture running the pipeline or nextflow. Nextlow enables to debug the pipeline by using the variable NXF_DEBUG, for example, if the user wants to debug an error not related with the data or a tool, it can set the variable before running `export NXF_DEBUG=3`.
+
+```
+Env variable `NXF_DEBUG` is used to control debug options in executed BASH scripts 
+        - 0: no debug 
+        - 1: dump current environment in the `.command.log` file 
+        - 2: trace the execution of user script adding the `set -x` flag 
+        - 3: trace the execution of wrapper scripts 
+```
+
+For specific errors, and details about how nextflow is executed on each architecture, please read the details in [Nextflow executors](https://www.nextflow.io/docs/latest/executor.html).
+
+### How to find files in failing process/tools
+
+When running the pipeline nextflow stores the intermediate files and running scripts into a root folder called `work/step_running_hash/` (e.g. /work/94/dfdfb63d5816c9c65889ae34511b32/). When the pipeline fails it gives the absolute path of the folder where the step that has failed is stored. The user can go inside the folder and detect the error that has been thrown by the tool or the pipeline.
+
+Detailed information regarding the files in the task execution directory can be found [here](https://training.nextflow.io/basic_training/debugging/).
+
+Additionally, Nextflow offers a `debug` mode that can be enabled by passing `debug` as an additional value to the `-profile` option (the order is important, later entries overwrite earlier ones!)
+This option should NOT be used by default because the result of that setting is to always retain the work directory instead of cleaning it. 
+
+However; nextflow doesn't collect machine information by default, which makes finding server related issues impossible. To include those information in your debugging run you have to add the options `-with-trace` and `-with-timeline` to your nextflow run command.
+
+Using the example from above the nextflow run command in `debugging` mode would look like this
+
+```
+nextflow run nf-core-bamtofastq-2.1.0/<workflow version> \
+-profile singularity,hilbert,debug \
+-c run.config \
+-params-file nf-params.json \
+-with-trace \
+-with-timeline
+```
