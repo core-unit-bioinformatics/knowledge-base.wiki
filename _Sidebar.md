@@ -5,6 +5,7 @@
   - [Globus](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Globus)
   - [IGV](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/IGV)
   - [Nextflow plugins offline usage](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-plugins-offline)
+  - [ThinkPad reporting issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/ThinkPad-issues-and-fixes.md)
 
 # Tech talk
 
