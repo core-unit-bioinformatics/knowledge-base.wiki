@@ -1,5 +1,6 @@
 author | date | tags
 --- | --- | ---
+PE | 2025-01-27 | update, git, metadata
 PE | 2024-06-07 | update, git, commands
 PE | 2022-09-21 | cubi, internal, convention, rule, policy, standard
 
@@ -122,8 +123,11 @@ Please don't:
 
 #### Suggested init steps
 
-- create the `main` branch and populate it with the appropriate metadata files
+- initialize your new repository using the CUBI tool `auto-git.py`
+  - pay attention to use the correct init preset depending on the type of the repository
+- populate the new repository with the appropriate metadata files
   - LICENSE, CITATION info, `pyproject.toml` etc.
+    - use the CUBI tool `update-metadata.py` for that task
   - `push` to git
 - from main, create `dev` and populate it with template files
   - (if applicable)
