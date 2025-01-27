@@ -46,8 +46,10 @@ The CUBI maintains three types of code repositories (TODO: see dev guidelines fo
   3. example: `workflow-smk-longread-variant-calling`
 
 
-**Naming project repositories**: `project-[type]-[short-desc-name]`
-  1. `[type]`: the type of the project (production, development etc.)
+**Naming project repositories**: `project-[type*]-[short-desc-name]`
+  1. `[type*]`: the type of the project (production, development etc.)
+      - **DEPRECATED**: as of 2025, the `type` part in the repository name must be omitted
+          - project repositories created before 2025 DO NOT have to be updated / renamed
       - development: `dev`; the project was started to build a new workflow for the CUBI catalogue.
         The respective project repository may thus document the development while it is still
         in progress, or organize (preprocess) test data.
@@ -58,12 +60,15 @@ The CUBI maintains three types of code repositories (TODO: see dev guidelines fo
         pipeline, e.g., as part of round robin tests in a consortium.
       - **reminder**: the `type` part must be put in the `pyproject.toml` file
         under the section `[cubi.project]` with the key `type = "type"`.
+          - in projects started in 2025 and later, the `type` attribute must be omitted from the `pyproject.toml` file
   2. `[short-desc-name]`: a short descriptive name using only the characters `a-z0-9` and `-` (minus).
       - Obviously, the short name of the project should not duplicate the short name of the
       executed pipeline(s), but be a reference to the project context.
       - **reminder**: the `short-desc-name` part of the name must be put in the `pyproject.toml`
         file under section `[cubi.project]` with the key `name = "short-desc-name"`.
-  3. example: `project-TYPE-xyz-cohort`
+  3. example:
+      - up to 2024: `project-TYPE-xyz-cohort`
+      - 2025 and later: `project-xyz-cohort`
 
 
 **Naming other repositores**: use your best judgement or ask your colleagues for feedback
