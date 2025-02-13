@@ -43,6 +43,14 @@ The following series of steps mainly documents git commands and identifiers used
 
 ### Steps
 
+**Deprecation notice**
+
+    The following series of steps has been automated in the cubi-tools script
+    auto-git.py. It is strongly recommended to use that tool with the appropriate
+    preconfigured operation, e.g., clone or init, to perform the below operations
+    with minimal overhead and predictable outcome.
+
+
   1. create an empty repository "new-repo" on github and on gitlab
       - in this example, we use "git-playground" as new name
   2. on your computer, create a new folder and initialize the git repo
