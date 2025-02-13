@@ -85,10 +85,17 @@ please refer to the respective guideline document on
 Following current tendencies, the following naming conventions should be used in repositories:
   1. base (release) branch: `main`
   2. central merge (development) branch: `dev`
-  3. feature development branch: limited to characters `a-z0-9` and `-` (minus).
-      - recommended: `feat-[short-desc-name]`
-  4. branch to fix an issue: `issueNN-[short-desc-name]` where `NN` is the issue number
-     (usually on github). Same character set restrictions as for feature branches.
+  3. feature development branches
+      - commonly only exist in workflow or tool repositories
+      - restricted to characters `a-z0-9` and `-` (minus)
+      - naming policy: `feat-[short-desc-name]`
+  4. issue fixing branches
+      - restricted to characters `a-z0-9` and `-` (minus)
+      - naming policy: `issueNN-[short-desc-name]` where `NN` is the issue number (usually on github)
+  5. analysis branches: `a-z0-9` and `-` (minus)
+      - commonly only exist in project repositories
+      - restricted to characters `a-z0-9` and `-` (minus)
+      - recommended: `analysis-[short-desc-name]`
 
 
 ## Naming files (normalizing file names)
