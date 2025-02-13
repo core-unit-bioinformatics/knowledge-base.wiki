@@ -1,5 +1,6 @@
 author | date | tags
 --- | --- | ---
+PE | 2025-02-13 | git, policy, rule, standard
 PE | 2025-01-27 | update, git, metadata
 PE | 2024-06-07 | update, git, commands
 PE | 2022-09-21 | cubi, internal, convention, rule, policy, standard
@@ -12,9 +13,20 @@ Regarding naming and style conventions, please refer to [the respective wiki art
 
 ## Repository types
 
+For all of the following, this fundamental rule applies:
+
+**All** code development **must** be done under git version control **from the start**.
+The git repository must be online, i.e. on GitHub, HHU-GitLab or both
+(i.e., a machine-local git repo is not sufficient, nor is an online repository
+that is not located on any of the two services mentioned before).
+
 ### 1. Workflow repository
 
 Workflow repositories contain pipeline code to execute a series of bioinformatic tools in the same way for many different samples or batches of samples. The goal of workflow design should always be that the code can be executed by third parties.
+
+By default, workflows **must always use both standard CUBI push targets** (i.e., GitHub and HHU-GitLab) - see [Git push targets](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Git-push-targets) for config advice.
+
+The workflow repository must be created with visibility "public" on the GitHub remote and "internal" on the HHU-GitLab remote.
 
 #### Important workflow restrictions
     
@@ -30,6 +42,10 @@ In general, a new workflow repository should be derived from the respective work
 ### 2. Project repository
 
 Project repositories may contain metadata, small and usually hand-curated annotation files, project-specific code performing preprocessing or cleanup tasks, and should generally document project-specific decisions. A single project can make use of several workflows, potentially executed manually in a serial fashion. The relation between project and workflow(s) has to be documented in the project's `pyproject.toml`.
+
+By default, projects **must only use the HHU-GitLab push target** - see [Git push targets](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Git-push-targets) for config advice.
+
+The project repository must be created with visibility "internal" on the HHU-GitLab remote.
 
 ### 3. other repositories
 
