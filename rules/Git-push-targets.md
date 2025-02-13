@@ -1,6 +1,6 @@
 author | date | tags
 --- | --- | ---
-PE | 2022-02-13 | deprecation notice, cubi-tools
+PE | 2025-02-13 | deprecation notice, cubi-tools
 PE | 2022-09-15 | cubi, internal, convention, sop, rule, policy, standard
 
 # Git targets for development work
