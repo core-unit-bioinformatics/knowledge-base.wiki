@@ -1,5 +1,6 @@
 author | date | tags
 --- | --- | ---
+PE | 2025-02-13 | convention, rule, policy, standard, structure, organization
 PE | 2024-05-09 | cubi, internal, convention, sop, rule, policy, standard
 
 # CUBI project repository layout guidelines
@@ -110,11 +111,29 @@ into `ROOT/docs/meetings`, `ROOT/docs/notes`, `ROOT/docs/methods` and so on.
 
 ### Code
 
+**Update 2025**
+
+        Please pay attention to the updates below --- all code should be organized
+        in an appropriate folder structure underneath codebase. Older projects
+        do not have to be reorganized to meet that requirement.
+
+        By default, there should be one analysis subfolder for standardizing
+        metadata, in particular sample names, which are then propagated throughout
+        the project in other parts of the codebase.
+
+        That means, it is strongly recommended that there is one folder tree like this
+        ROOT/codebase/metadata/<MORE-SUBFOLDERS-AS-REQUIRED>
+        that contains code for normalizing the basic metadata of the workflow, e.g., sample
+        names and sample annotations.
+
+
 Code must be organized as follows:
 
 1. `ROOT/notebooks`: Jupyter notebooks, logically sorted into subfolders if applicable
+    - **Deprecated as of 2025**: create `notebooks/` subfolders underneath `codebase/<ANALYIS-NAME>` if required
     - `ROOT/notebooks/envs`: folder to collect Conda environment specifications for Jupyter notebooks
 2. `ROOT/scripts`: stand-alone scripts (!), e.g., to normalize annotation files or metadata tables
+    - **Deprecated as of 2025**: create `scripts/` subfolders underneath `codebase/<ANALYIS-NAME>` if required
     - `ROOT/scripts/envs`: folder to collect Conda environment specifications for scripts
     - for example, scripts in this folder are executed to normalize an annotation table, i.e. they
     read a table from `ROOT/annotations/export`, clean up its content and write the clean version
@@ -123,6 +142,8 @@ Code must be organized as follows:
 3. `ROOT/codebase/<ANALYSIS-NAME>`: for project-specific analysis code that represents a coherent unit,
 create an appropriately named subfolder and organize your code as you see fit, or as recommended for the
 respective workflow ecosystem if applicable. **Examples**:
+    - **update 2025**: `ROOT/codebase/metadata/<SUBFOLDERS>` for code normalizing/standardizing metadata records,
+    in particular related to sample naming and sample annotation. Must exist at most once.
     - the analysis code is developed in form of a Snakemake workflow. According to Snakemake best practices,
       the following folder structure would likely be created:
         - `ROOT/codebase/<ANALYSIS-NAME>/workflow`: default root folder of a Snakemake workflow
@@ -136,7 +157,7 @@ respective workflow ecosystem if applicable. **Examples**:
         - and so on ...
     - usually, when starting project-specific code development work for data analysis,
     this development work would happen in a new `analysis-` branch (see below, **Project branches**)
-    - all analyses in `ROOT/codebase` must briefly be documented in the `main` branch `README.md`
+    - all analyses in `ROOT/codebase` must briefly be documented in the `main` branch `ROOT/README.md` or `ROOT/docs/README.md`
     - note: for project analyses that only make use of generic workflows, **do not** create a
     subfolder here to put the workflow configs. They belong into the `ROOT/config` subfolder and
     sample sheets into the `ROOT/samples` subfolder. 
@@ -165,10 +186,10 @@ development suggests to make a release to mark certain milestones, e.g. paper su
 it is strongly suggested to merge any `analysis-` branch back into main.
 
 The existence and the purpose of all `analysis-` branches must be documented in the
-main `README.md` file of the project repository.
+main `README.md` (or `docs/README.md`) file of the project repository.
 
 **Important note about workflows**: the above applies to non-generic, project-specific workflows.
 If project data are analyzed with a standard CUBI workflow, there is *no need* to create a separate
 `analysis-` branch. This fact must simply be recorded in the project's `pyproject.toml`, documented in the
-main project `README.md` and, if applicable, relevant config files and sample sheets sorted into
-`ROOT/config` and `ROOT/samples`.
+main project `README.md` (or `docs/README.md`) and, if applicable, relevant config files and
+sample sheets sorted into `ROOT/config` and `ROOT/samples`.
