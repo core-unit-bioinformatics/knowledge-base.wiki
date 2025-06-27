@@ -5,7 +5,8 @@
   - [Globus](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Globus)
   - [IGV](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/IGV)
   - [Nextflow plugins offline usage](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-plugins-offline)
-  - [ThinkPad reporting issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/ThinkPad-issues-and-fixes.md)
+  - [ThinkPad issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/thinkpad-issues-fixes.md)
+  - [Audio devices issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/audio-devices.md)
 
 # Tech talk
 
@@ -15,7 +16,7 @@
   - [Configure nextflow workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-config)
   - [Modify nf-core workflows retries](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/modify-nfcore-workflow-retries)
   - [Modify nf-core process resources](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/modify-nfcore-process-resources)
-  - [Load conda env to Hilbert with conda-pack](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/conda-pack_use)
+  - [Using conda pack](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/conda-pack-use)
 
 # CUBI rules
  - [Naming/style conventions](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Naming-and-style)
