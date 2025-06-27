@@ -61,7 +61,11 @@ NOTE: Nextflow can store and pull previously downloaded singularity images from 
 Here is an example for the nf-core bamtofastq workflow:
 
 ```bash
+If using nf-core version <3.0.0 :
 nf-core download bamtofastq --revision 2.1.0 --compress none --container-system singularity
+
+If using nf-core version >=3.0.0 :
+nf-core pipeline download bamtofastq --revision 2.1.0 --compress none --container-system singularity
 ```
 
 This will create the following three folders within `nf-core-bamtofastq-2.1.0/`:
@@ -95,7 +99,11 @@ For this, you can use the `nf-core launch` command.
 For example, after you downloaded the bamtofastq workflow:
 
 ```
+If using nf-core version <3.0.0 :
 nf-core launch -x -a nf-core-bamtofastq-2.1.0/<workflow version>/
+
+If using nf-core version >=3.0.0 :
+nf-core pipeline launch -x -a nf-core-bamtofastq-2.1.0/<workflow version>/
 ```
 
 The `-a` and `-x` flags ensure, all parameters will be displayed and configurable.  
