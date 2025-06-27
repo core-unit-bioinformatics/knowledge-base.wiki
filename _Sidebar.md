@@ -5,8 +5,8 @@
   - [Globus](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Globus)
   - [IGV](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/IGV)
   - [Nextflow plugins offline usage](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-plugins-offline)
-  - [ThinkPad issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/thinkpad-issues-fixes.md)
-  - [Audio devices issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/audio-devices.md)
+  - [ThinkPad issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/thinkpad-issues-fixes)
+  - [Audio devices issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/audio-devices)
 
 # Tech talk
 
