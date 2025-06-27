@@ -7,6 +7,7 @@
   - [Nextflow plugins offline usage](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/nextflow-plugins-offline)
   - [ThinkPad issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/thinkpad-issues-fixes)
   - [Audio devices issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/audio-devices)
+  - [PyTorch and CUDA](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/cuda-pytorch)
 
 # Tech talk
 
