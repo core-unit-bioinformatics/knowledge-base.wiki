@@ -1,16 +1,17 @@
-# Reporting ThinkPad issues
+# Diagnosing ThinkPad issues
 
-This document contains helpful hints regarding how to deal with ThinkPad laptop issues (tested with model P14s).
-The first step when dealing with issues should be to run self tests / diagnostics that are available from the
-boot menu at startup (press F1 / ESC during startup --- follow instructions on screen).
+1. in any case, run the self-test diagnostic utility
+    - can be selected during startup (press F1 / ESC)
+    - follow instructions on screen
+    - note that certain tests cannot be run unsupervised (key-pressing required)
+2. if needed, open a [Service Support Ticket](https://pcsupport.lenovo.com/de/de/warranty-lookup#/) and report...
+    - the serial number of the laptop
+        - the dark/black sticker on the back of the laptop
+        - this is NOT its inventory number
+    - the diagnostics code obtained from running the self-test
 
-Next step would be to open a [Service Support Ticket](https://pcsupport.lenovo.com/de/de/warranty-lookup#/), for which you need:
 
-1. the serial number of the laptop (the sticker on the back of the laptop)
-2. a Diagnostics Code (which now is mandatory)
-
-
-## Problem: laptop doesn't charge at all
+## Problem: laptop does not charge at all
 
 Without power, it's impossible to retrieve a Diagnostics Code from the machine. 
 
