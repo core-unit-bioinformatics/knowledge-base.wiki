@@ -28,3 +28,4 @@
  - [External workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/External-pipelines)
  - [Sample sheet](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Sample-sheet)
  - [Project repo](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Project-repo-org)
+ - [File types/file ext.](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/File-type-ext)
