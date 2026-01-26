@@ -16,4 +16,4 @@ Follow-up problem:
 
 Follow-up solution:
 - Find out which .condarc file your conda installation accesses and modify that one with an editor of your choice.
-- The command for this is: `conda config --show-sources`# 
+- The command for this is: `conda config --show-sources`
