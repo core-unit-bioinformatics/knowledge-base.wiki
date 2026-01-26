@@ -17,3 +17,4 @@ Follow-up problem:
 Follow-up solution:
 - Find out which .condarc file your conda installation accesses and modify that one with an editor of your choice.
 - The command for this is: `conda config --show-sources`
+- If multiple locations are shown, the first path is prioritized. Hence it should be sufficient to modify the corresponding file.
