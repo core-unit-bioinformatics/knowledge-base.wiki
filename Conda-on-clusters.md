@@ -1,5 +1,5 @@
 
-# Conda on Clusters (e.g. Hilbert)
+# Creating conda environments on clusters without internet access
 
 
 Problem: 
