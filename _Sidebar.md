@@ -20,6 +20,7 @@
   - [Modify nf-core workflows retries](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/modify-nfcore-workflow-retries)
   - [Modify nf-core process resources](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/modify-nfcore-process-resources)
   - [Using conda pack](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/conda-pack-use)
+  - [globus-ena-download](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Globus-Downloads-with-enaBrowserTools)
 
 # CUBI rules
  - [Naming/style conventions](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Naming-and-style)
