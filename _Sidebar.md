@@ -10,6 +10,7 @@
   - [PyTorch and CUDA](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/cuda-pytorch)
   - [Conda on clusters](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Conda-on-clusters)
   - [Looking up missing gene data](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Looking-up-missing-gene-data)
+  - [GPU in snakemake workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/GPU-in-containerized-snakemake-workflows)
 
 # Tech talk
 
