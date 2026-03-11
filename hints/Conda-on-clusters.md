@@ -37,7 +37,7 @@ pkgs_dirs:
   - /your/system/path/to/conda/installation/pkgs  # default location to store downloaded package data
 channel_priority: strict
 channels:
-  - https://conda.anaconda.org/conda-forge
+  - https://conda.anaconda.org/conda-forge  # example: default channel URL that requires internet access
   - https://conda.anaconda.org/bioconda
   - nodefaults
 allowlist_channels:
@@ -51,7 +51,7 @@ always_yes: False
 
 If several `.condarc` files are found, delete or rename all but one (preferably, the one in your `$HOME`) 
 to avoid configuration conflicts because all `.condarc` files will be parsed and evaluated (precedence
-depends on parsing order). Not that the infrastructure admins may set a system-wide `.condarc` config file.
+depends on parsing order). Note that the infrastructure admins may set a system-wide `.condarc` config file.
 
 ### HHU-specific: HPC HILBERT
 
@@ -74,7 +74,7 @@ pkgs_dirs:
   - /your/system/path/to/conda/installation/pkgs
 channel_priority: strict
 channels:
-  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/conda-forge  # example: URL of channel mirror that is reachable from HILBERT
   - http://conda.repo.test.hhu.de/bioconda
   - http://conda.repo.test.hhu.de/main
 show_channel_urls: True
