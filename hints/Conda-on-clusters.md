@@ -24,7 +24,9 @@ More info in the official docs: [docs.conda.io](https://docs.conda.io/projects/c
 
 ```
 $ conda config --show-sources
+
 # prints something like the following on your screen
+
 ==> /home/YOURUSER/.condarc <==  # standard .condarc location in $HOME
 add_pip_as_python_dependency: True
 allow_softlinks: False
@@ -50,8 +52,10 @@ always_yes: False
 ```
 
 If several `.condarc` files are found, delete or rename all but one (preferably, the one in your `$HOME`) 
-to avoid configuration conflicts because all `.condarc` files will be parsed and evaluated (precedence
-depends on parsing order). Note that the infrastructure admins may set a system-wide `.condarc` config file.
+to avoid configuration conflicts because all `.condarc` files will be parsed and evaluated 
+([precedence depends on parsing order](https://docs.conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html#precedence)). 
+Note that the infrastructure admins may set a system-wide `.condarc` file, which would normally be protected
+from any changes by unprivileged users.
 
 ### HHU-specific: HPC HILBERT
 
@@ -63,6 +67,7 @@ On HILBERT, a valid `.condarc` file may look like this:
 
 ```
 HILBERT $ conda config --show-sources
+
 ==> /home/YOURUSER/.condarc <==
 allow_softlinks: False
 auto_update_conda: False
