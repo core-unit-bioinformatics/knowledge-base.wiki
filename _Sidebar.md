@@ -8,7 +8,7 @@
   - [ThinkPad issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/thinkpad-issues-fixes)
   - [Audio devices issues](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/audio-devices)
   - [PyTorch and CUDA](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/cuda-pytorch)
-  - [Conda on clusters](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Conda-on-clusters)
+  - [Conda in offline environments](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Conda-in-offline-envs)
   - [Looking up missing gene data](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Looking-up-missing-gene-data)
   - [GPU in snakemake workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/GPU-in-containerized-snakemake-workflows)
 
