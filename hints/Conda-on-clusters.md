@@ -1,20 +1,82 @@
 
-# Creating conda environments on clusters without internet access
+# Creating conda environments on offline infrastructure
 
+## Problem:
 
-Problem: 
-- You want to create a conda environment on a cluster without internet access, but conda tries to access the internet to download packages.
+- You want to create a conda environment on a compute infrastructure without internet access
+    - typical scenario: HPCs / compute clusters
 
-Solution:
-- Clusters without internet access should have local mirrors of the conda packages you want to install.
-- Follow the steps in the Hilbert tutorial (https://wiki.hhu.de/spaces/HPC/pages/184942779/Conda) to create a .condarc file (or modify a present file), that tells your conda installation how to access those packages.
-- This of course works for Hilbert. The path may differ for other clusters.
+## Solution 1:
 
-Follow-up problem:
-- Sometimes it is not clear, where the .condarc file is (or should be) stored. So, even if you create a .condarc file (or modify a present file), it is possible, that your conda installation accesses a different .condarc file.
-- This can e.g. happen after a re-installation of conda.
+- Create the Conda environment on a different system (e.g., your laptop), [pack it](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/conda-pack-use),
+transfer it to the offline system and [unpack it](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/conda-pack-use).
 
-Follow-up solution:
-- Find out which .condarc file your conda installation accesses and modify that one with an editor of your choice.
-- The command for this is: `conda config --show-sources`
-- If multiple locations are shown, the first path is prioritized. Hence it should be sufficient to modify the corresponding file.
+## Solution 2:
+
+- If the offline infrastructure offers local mirrors to popular Conda channels such as `conda-forge` or `bioconda`,
+making use of those channel mirrors typically requires configuring your `.condarc` file in a specific way.
+
+### .condarc file
+
+More info in the official docs: [docs.conda.io](https://docs.conda.io/projects/conda/en/latest/user-guide/configuration/use-condarc.html)
+
+**Important** Several `.condarc` files may exist in your environment. Locate all *active* ones as follows:
+
+```
+$ conda config --show-sources
+# prints something like the following on your screen
+==> /home/YOURUSER/.condarc <==  # standard .condarc location in $HOME
+add_pip_as_python_dependency: True
+allow_softlinks: False
+auto_update_conda: False
+env_prompt: ({name})
+default_threads: 2
+envs_dirs:
+  - /your/system/path/to/conda/installation/envs  # default location for conda envs
+pkgs_dirs:
+  - /your/system/path/to/conda/installation/pkgs  # default location to store downloaded package data
+channel_priority: strict
+channels:
+  - https://conda.anaconda.org/conda-forge
+  - https://conda.anaconda.org/bioconda
+  - nodefaults
+allowlist_channels:
+  - https://conda.anaconda.org/conda-forge
+  - https://conda.anaconda.org/bioconda
+  - nodefaults
+denylist_channels:
+  - defaults
+always_yes: False
+```
+
+If several `.condarc` files are found, delete or rename all but one (preferably, the one in your `$HOME`) 
+to avoid configuration conflicts because all `.condarc` files will be parsed and evaluated (precedence
+depends on parsing order). Not that the infrastructure admins may set a system-wide `.condarc` config file.
+
+### HHU-specific: HPC HILBERT
+
+**Only for HHU members**
+
+- HILBERT offers Conda channel mirrors; please find the official documentation in the [HHU Wiki](https://wiki.hhu.de/spaces/HPC/pages/184942779/Conda).
+
+On HILBERT, a valid `.condarc` file may look like this:
+
+```
+HILBERT $ conda config --show-sources
+==> /home/YOURUSER/.condarc <==
+allow_softlinks: False
+auto_update_conda: False
+auto_activate_base: False
+env_prompt: ({name})
+envs_dirs:
+  - /your/system/path/to/conda/installation/envs
+pkgs_dirs:
+  - /your/system/path/to/conda/installation/pkgs
+channel_priority: strict
+channels:
+  - http://conda.repo.test.hhu.de/conda-forge
+  - http://conda.repo.test.hhu.de/bioconda
+  - http://conda.repo.test.hhu.de/main
+show_channel_urls: True
+```
+
