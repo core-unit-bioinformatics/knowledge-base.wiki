@@ -22,7 +22,7 @@ More info in the official docs: [docs.conda.io](https://docs.conda.io/projects/c
 
 **Important** Several `.condarc` files may exist in your environment. Locate all *active* ones as follows:
 
-```
+```bash
 $ conda config --show-sources
 
 # prints something like the following on your screen
@@ -65,7 +65,7 @@ from any changes by unprivileged users.
 
 On HILBERT, a valid `.condarc` file may look like this:
 
-```
+```bash
 HILBERT $ conda config --show-sources
 
 ==> /home/YOURUSER/.condarc <==
