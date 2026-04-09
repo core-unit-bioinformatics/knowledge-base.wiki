@@ -14,7 +14,7 @@ CADD - A variant-level deleteriousness score (PHRED-like scaled). Higher values 
 SpliceAI - A variant-level splice disruption probability score, representing the strongest predicted splice effect.
 - Plugin explanation: https://github.com/Ensembl/VEP_plugins/blob/release/115/SpliceAI.pm
 - Data download: # https://basespace.illumina.com/s/otSPW8hnhaZR 
-
+___
 VIP integration
 - These plugins can be added to the Variant Interpretation Pipeline by putting them in the "run.config" file, e.g. like this (see the line  starting with `'--format vcf`:
 
