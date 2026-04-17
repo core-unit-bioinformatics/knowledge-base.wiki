@@ -11,7 +11,7 @@
   - [Conda in offline environments](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Conda-in-offline-envs)
   - [Looking up missing gene data](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Looking-up-missing-gene-data)
   - [GPU in snakemake workflows](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/GPU-in-containerized-snakemake-workflows)
-  - [VEP plugins for interesting scores](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Variant-scores-clients-might-be-interested-in)
+  - [Frequently used variant scores](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/Variant-scores-clients-might-be-interested-in)
 # Tech talk
 
   - [minimap2](https://github.com/core-unit-bioinformatics/knowledge-base/wiki/minimap2)
