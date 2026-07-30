@@ -49,6 +49,11 @@ environment on system B.
 ```bash
 (new_env) $ conda-unpack
 ```
+- Of note: Should the environment not contain python, this will possibly produce an error like 
+this: `/usr/bin/env: 'python': No such file or directory`. In this case the script needs to be 
+executed manually, e.g. like this: `$ python3 env/bin/conda-unpack`.
+
+
 
 7. Deactivate and reactivate the environment - it should now be working as on system A
 
